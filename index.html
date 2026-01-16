@@ -1,0 +1,505 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;NPDC Education Triage Tool - Process Map&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { margin:0; padding:0; box-sizing:border-box; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1400px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 60px rgba(0,0,0,.3);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 3px solid #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header h1{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size:2.5em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header p{ color:#666; font-size:1.1em; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.toolbar{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap:10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 14px 0 26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearance:none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight:700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 18px rgba(102,126,234,.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform .15s ease, box-shadow .15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(102,126,234,.28); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.secondary{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 18px rgba(0,0,0,.18);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.purpose{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.process-map{ display:flex; flex-direction:column; gap: 18px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Step timeline + dot */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-left: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step::before{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content:'';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left:-28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 24px; <span class="Apple-converted-space">              </span>/* aligns dot with top of card */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:3px solid #764ba2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index:2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* FIXED: vertical line runs full height of the step */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step::after{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content:'';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left:-21px;<span class="Apple-converted-space">              </span>/* centers line through dot */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bottom: -18px; <span class="Apple-converted-space">          </span>/* connects to next step gap */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step:last-child::after{ display:none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-content{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#f8f9ff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 18px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all .2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-content:hover{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(4px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 5px 15px rgba(102,126,234,.18);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-number{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-title{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#333;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.35em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 650;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.arrow-down{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size:1.5em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 2px 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.options-grid{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.option{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all .2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.option:hover{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#f0f4ff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.option strong{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#667eea;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.decision-point{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#fff4e6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left-color:#ff9800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 14px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #ff9800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.decision-point .warning{ color:#ff5722; font-weight:700; margin-bottom:8px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-route{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#ffebee;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #f44336;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-route h4{ color:#f44336; margin-bottom:10px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checklist{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checklist-item{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ddd;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checklist-item::before{ content:'☐'; color:#667eea; font-weight:bold; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.category{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#e3f2fd;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 10px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid #2196f3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.category h4{ color:#1976d2; margin-bottom:10px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.final-step{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>details{ margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>summary{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight:700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list-style:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>summary::-webkit-details-marker{ display:none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.container{ padding: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.header h1{ font-size: 1.8em; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.options-grid, .checklist{ grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step{ margin-left: 22px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step::before{ left:-22px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step::after{ left:-15px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Print-friendly */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media print{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body{ background:#fff; padding:0; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.container{ box-shadow:none; border-radius:0; max-width:none; padding: 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.toolbar{ display:none; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step-content:hover{ transform:none; box-shadow:none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;NPDC Education Triage Tool&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Logical Process Map for Education Request Assessment&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" onclick="window.print()"&gt;Print / Save as PDF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn secondary" id="toggleAll"&gt;Collapse All&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="purpose"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;Purpose:&lt;/strong&gt; Determine whether a request warrants education, what type, and what must be true before implementation.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="process-map"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Clarify the Ask&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Question:&lt;/strong&gt; What is being requested?&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Awareness / Update&lt;/strong&gt;&lt;p&gt;Knowledge / Information&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Skill / Device / Procedure&lt;/strong&gt;&lt;p&gt;Skill / Competency / Validation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Simulation / Scenario&lt;/strong&gt;&lt;p&gt;Reasoning / Judgment&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Orientation / Transition&lt;/strong&gt;&lt;p&gt;Professional / Leadership Development&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="decision-point"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="warning"&gt;⚠️ IF UNCLEAR:&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;&lt;strong&gt;Request framing:&lt;/strong&gt; “What performance or outcome are we trying to influence?”&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Identify the Performance Gap Type&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Check the primary gap:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;📚 EDUCATION GAPS&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Knowledge Gap&lt;/strong&gt;&lt;p&gt;Don’t know&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Skill Gap&lt;/strong&gt;&lt;p&gt;Can’t do&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Competency Gap&lt;/strong&gt;&lt;p&gt;Can’t do reliably&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Reasoning/Judgment Gap&lt;/strong&gt;&lt;p&gt;Can’t integrate&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Awareness Gap&lt;/strong&gt;&lt;p&gt;Didn’t know&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option"&gt;&lt;strong&gt;Identity/Role Gap&lt;/strong&gt;&lt;p&gt;Transitioning or expanding&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category" style="border-left-color:#f44336; background:#ffebee;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;🚫 NOT EDUCATION GAPS&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option" style="border-color:#f44336;"&gt;&lt;strong&gt;Accountability Gap&lt;/strong&gt;&lt;p&gt;Won’t&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option" style="border-color:#f44336;"&gt;&lt;strong&gt;System/Process Gap&lt;/strong&gt;&lt;p&gt;Can’t — due to system&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="option" style="border-color:#f44336;"&gt;&lt;strong&gt;Resource Gap&lt;/strong&gt;&lt;p&gt;Don’t have what’s needed&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stop-route"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;⛔ STOP CONDITION&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;&lt;strong&gt;If the gap is accountability, system, or resource:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;→ STOP → Not Education (route to Leadership/NPS/Quality/Ops)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Check Readiness Preconditions (Show Stoppers)&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Education is only appropriate if the following are TRUE:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;🔄 Workflow &amp; Governance&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Workflow finalized&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Policy/procedure approved&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Roles &amp; ownership defined&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Dependencies resolved&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;📦 Resources &amp; Logistics&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Supplies/equipment available&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;EMR build complete&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Time/space/platform identified&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;👥 Leadership &amp; Accountability&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Leaders aligned on expectations&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Post-education accountability defined&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Audience clearly defined (who vs who not)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h4&gt;📊 Measurement&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="checklist-item"&gt;Outcome/evaluation plan identified&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="decision-point"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="warning"&gt;⚠️ IF ANY NO:&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;→ DELAY → REDESIGN → RE-ROUTE&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 4 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Select the Appropriate Intervention Type&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Match the gap → intervention:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Awareness Gap&lt;/strong&gt;&lt;p&gt;→ Awareness/Information&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Knowledge Gap&lt;/strong&gt;&lt;p&gt;→ Knowledge Transfer&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Skill Gap&lt;/strong&gt;&lt;p&gt;→ Skills Training&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Competency Gap&lt;/strong&gt;&lt;p&gt;→ Competency Validation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Judgment Gap&lt;/strong&gt;&lt;p&gt;→ Simulation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Role/Identity Gap&lt;/strong&gt;&lt;p&gt;→ Orientation / Leadership / Prof Dev&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="border-color:#f44336;"&gt;&lt;strong&gt;Accountability Gap&lt;/strong&gt;&lt;p&gt;→ Leadership/Performance Management&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="border-color:#f44336;"&gt;&lt;strong&gt;System/Process Gap&lt;/strong&gt;&lt;p&gt;→ NPS/Ops/Process Improvement&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 5 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Assign Trigger(s)&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Check all that apply:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="checklist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Learner doesn’t already know&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Competence impacts safety/outcomes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Behavior change expected/evaluable&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Requires reasoning/skill/practice&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Risk if performed incorrectly&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Role transition requires it&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="checklist-item"&gt;Regulatory/mandatory requirement&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 6 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 6&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Determine Modality (What Level of Education)&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Rank from lowest → highest level of learning demand:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#e8f5e9; border-color:#4caf50;"&gt;&lt;strong&gt;1. Awareness&lt;/strong&gt;&lt;p&gt;Basic information sharing&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#e8f5e9; border-color:#4caf50;"&gt;&lt;strong&gt;2. Knowledge&lt;/strong&gt;&lt;p&gt;Understanding concepts&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#fff3e0; border-color:#ff9800;"&gt;&lt;strong&gt;3. Skill&lt;/strong&gt;&lt;p&gt;Hands-on practice&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#fff3e0; border-color:#ff9800;"&gt;&lt;strong&gt;4. Competency&lt;/strong&gt;&lt;p&gt;Demonstrated proficiency&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#ffebee; border-color:#f44336;"&gt;&lt;strong&gt;5. Simulation&lt;/strong&gt;&lt;p&gt;Complex scenario practice&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option" style="background:#e3f2fd; border-color:#2196f3;"&gt;&lt;strong&gt;6. Orientation&lt;/strong&gt;&lt;p&gt;Role-based preparation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="arrow-down"&gt;↓&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- STEP 7 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-number"&gt;STEP 7&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step-title"&gt;Confirm Evaluation Method&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Show details&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-top:10px;"&gt;&lt;strong&gt;Education must be measurable:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="options-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Knowledge Check&lt;/strong&gt;&lt;p&gt;Tests, quizzes&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Return Demonstration&lt;/strong&gt;&lt;p&gt;Skills verification&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Competency Validation&lt;/strong&gt;&lt;p&gt;Direct observation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Simulation Debrief&lt;/strong&gt;&lt;p&gt;Scenario analysis&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Self-Reflection / Journaling&lt;/strong&gt;&lt;p&gt;Personal assessment&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="option"&gt;&lt;strong&gt;Feedback from Preceptor&lt;/strong&gt;&lt;p&gt;Mentor evaluation&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="</p>
+</body>
+</html>
